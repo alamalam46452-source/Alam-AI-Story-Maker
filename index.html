@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alam AI Story Maker</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101020;color:white;font-family:Arial;padding:20px}
+header{text-align:center;padding:20px}
+h1{color:#a78bfa}
+.card{background:#202039;padding:20px;border-radius:18px;margin:18px 0}
+textarea,select{width:100%;padding:14px;margin:12px 0;border:0;border-radius:10px;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#8b5cf6;color:white;font-size:17px;margin-top:10px}
+#result{white-space:pre-wrap;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+<h1>❤️ Alam AI</h1>
+<h2>AI Story Maker</h2>
+<p>Apni kahani se video banayein</p>
+</header>
+<div class="card">
+<h3>अपनी कहानी लिखें</h3>
+<textarea id="story" rows="5" placeholder="Yahan kahani likhiye"></textarea>
+<select id="style">
+<option>Love Story</option>
+<option>Horror Story</option>
+<option>Action Story</option>
+<option>Sad Story</option>
+<option>Comedy Story</option>
+</select>
+<button onclick="makeStory()">Create Story</button>
+</div>
+<div class="card">
+<h3>आपकी कहानी</h3>
+<div id="result">Aapki kahani yahan dikhegi.</div>
+<button onclick="downloadStory()">Download Story</button>
+</div>
+<script>
+function makeStory(){
+let s=document.getElementById("story").value;
+let t=document.getElementById("style").value;
+if(!s.trim()){alert("Pehle kahani likhiye!");return;}
+document.getElementById("result").innerText="Story Type: "+t+"\n\n"+s;
+}
+function downloadStory(){
+let b=new Blob([document.getElementById("result").innerText],{type:"text/plain"});
+let a=document.createElement("a");
+a.href=URL.createObjectURL(b);
+a.download="Alam-AI-Story.txt";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
